@@ -6,15 +6,62 @@ if (!reduceMotion) {
   requestAnimationFrame(startParticles);
 }
 
-if (canHover) {
-  document.querySelectorAll('.btn-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-    });
-  });
+// Liquid Glass: la luz nace donde está el puntero o el dedo; al presionar,
+// el vidrio crece y, con el mouse, se deja arrastrar unos píxeles con
+// resistencia elástica y vuelve con un rebote (el resorte está en el CSS).
+function rubberBand(offset, limit, resistance) {
+  const d = Math.abs(offset);
+  return Math.sign(offset) * limit * (1 - 1 / ((d * resistance) / limit + 1));
 }
+
+document.querySelectorAll('.btn-card').forEach((card) => {
+  let pull = null;
+
+  const setLight = (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
+  const release = () => {
+    card.classList.remove('is-pressed', 'is-pulling');
+    if (pull) {
+      pull = null;
+      card.style.translate = '';
+    }
+  };
+
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    setLight(e);
+    card.classList.add('is-pressed');
+    if (!reduceMotion && e.pointerType === 'mouse') {
+      const size = Math.max(card.offsetWidth, card.offsetHeight);
+      pull = {
+        x: e.clientX,
+        y: e.clientY,
+        limit: size <= 72 ? 4 + 0.15 * size : Math.min(10, 3 + 0.04 * size)
+      };
+      card.classList.add('is-pulling');
+    }
+  });
+
+  if (canHover) {
+    card.addEventListener('pointermove', (e) => {
+      setLight(e);
+      if (!pull) return;
+      const tx = rubberBand(e.clientX - pull.x, pull.limit, 0.55);
+      const ty = rubberBand(e.clientY - pull.y, pull.limit, 0.55);
+      card.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+    });
+  }
+
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  card.addEventListener('pointerleave', release);
+  // Arrastrar un enlace abre el "arrastre nativo" y cancela el gesto.
+  card.addEventListener('dragstart', (e) => e.preventDefault());
+});
 
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
