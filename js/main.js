@@ -59,6 +59,15 @@ function showToast(ok) {
   showToast.timer = setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
+// En iPhone/iPad, los enlaces con tienda propia de iOS van a App Store.
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (isIOS) {
+  document.querySelectorAll('[data-ios-href]').forEach((a) => {
+    a.href = a.getAttribute('data-ios-href');
+  });
+}
+
 const yearEl = document.getElementById('footer-year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
