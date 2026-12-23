@@ -363,7 +363,8 @@ header.profile {
   }
 }
 
-.btn-card:active {
+.btn-card:active,
+.btn-card.is-pressed {
   transform: scale(0.98);
 }
 
@@ -646,9 +647,9 @@ footer {
 
 #toast {
   position: fixed;
-  bottom: -60px;
+  bottom: 40px;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 100px;
   background: var(--bg-surface);
   color: var(--text);
   font-family: var(--font-mono);
@@ -660,7 +661,7 @@ footer {
   box-shadow: 0 10px 40px rgba(var(--orange-rgb), 0.15);
   opacity: 0;
   visibility: hidden;
-  transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, visibility 0.35s;
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, visibility 0.35s;
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -674,7 +675,7 @@ footer {
 }
 
 #toast.show {
-  bottom: 40px;
+  translate: -50% 0;
   opacity: 1;
   visibility: visible;
 }

@@ -16,6 +16,18 @@ if (canHover) {
   });
 }
 
+// En iOS, :active casi no se dispara al tocar; esta clase da la misma
+// respuesta al presionar en todos los equipos.
+document.querySelectorAll('.btn-card').forEach((card) => {
+  const release = () => card.classList.remove('is-pressed');
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button === 0) card.classList.add('is-pressed');
+  });
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  card.addEventListener('pointerleave', release);
+});
+
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
