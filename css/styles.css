@@ -28,20 +28,8 @@
 
   --bg-deep: #0C0C0C;
   --bg-surface: #161616;
-  --bg-card: rgba(255, 255, 255, 0.025);
-  --bg-card-hover: rgba(255, 255, 255, 0.045);
-
-  /* Liquid Glass */
-  --glass-filter: blur(8px) saturate(165%);
-  --glass-border: rgba(255, 255, 255, 0.05);
-  --glass-border-hover: rgba(255, 255, 255, 0.1);
-  --glass-shadow:
-    0 2px 6px -2px rgba(0, 0, 0, 0.55),
-    0 18px 34px -14px rgba(0, 0, 0, 0.75),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.16),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 12px 20px -16px rgba(255, 255, 255, 0.12),
-    inset 0 -14px 22px -18px rgba(0, 0, 0, 0.6);
+  --bg-card: rgba(255, 255, 255, 0.015);
+  --bg-card-hover: rgba(255, 255, 255, 0.035);
 
   --border: rgba(255, 255, 255, 0.07);
   --border-hover: rgba(255, 255, 255, 0.12);
@@ -255,15 +243,10 @@ header.profile {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--beige);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 55%),
-    rgba(54, 20, 3, 0.95);
+  background: rgba(54, 20, 3, 0.95);
   border: 1px solid rgba(240, 97, 26, 0.30);
   border-radius: 999px;
   padding: 6px 16px;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 220, 190, 0.14),
-    inset 0 -6px 10px -8px rgba(0, 0, 0, 0.6);
 }
 
 .profile-badge .icon {
@@ -331,17 +314,6 @@ header.profile {
   margin-bottom: 32px;
 }
 
-/*
- * Liquid Glass, solo con CSS.
- * Capas, de abajo arriba:
- *  - backdrop-filter: desenfoque + saturación de lo que hay detrás.
- *  - background-image: reflejo superior y un brillo cálido abajo.
- *  - box-shadow: sombra exterior (cerca + lejos) y biselado interior
- *    (borde iluminado arriba-izquierda, sombra interior abajo).
- *  - ::before: luz que nace donde está el puntero o el dedo.
- *  - ::after: aro de luz en el borde, siguiendo al puntero.
- * Todo lo que se anima es opacity, scale o translate (compositor).
- */
 .btn-card {
   position: relative;
   overflow: hidden;
@@ -351,130 +323,48 @@ header.profile {
   width: 100%;
   padding: 16px 20px;
   border-radius: var(--radius);
-  border: 1px solid var(--glass-border);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   color: var(--text);
   text-decoration: none;
-  background-color: var(--bg-card);
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 40%, transparent 62%),
-    radial-gradient(120% 70% at 50% 120%, rgba(var(--orange-rgb), 0.07), transparent 70%);
-  backdrop-filter: var(--glass-filter);
-  -webkit-backdrop-filter: var(--glass-filter);
-  box-shadow: var(--glass-shadow);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow:
+    0 8px 36px rgba(0, 0, 0, 0.65),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 7px 2.5px rgba(240, 97, 25, 0.05);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
   cursor: pointer;
   touch-action: manipulation;
-  -webkit-user-select: none;
-  user-select: none;
 }
 
-.btn-card::before,
-.btn-card::after {
+.btn-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.05) 0%, transparent 60%);
   opacity: 0;
+  transition: opacity 0.3s ease;
   z-index: 1;
-  /* Se apaga despacio (≈0,42 s) y se enciende rápido (abajo). */
-  transition: opacity 0.42s ease-out;
-}
-
-/* Luz interior: un brillo suave bajo el puntero o el dedo. */
-.btn-card::before {
-  background: radial-gradient(220px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.09), transparent 65%);
-}
-
-/* Aro del borde: solo se ve el anillo de 1 px gracias a la máscara. */
-.btn-card::after {
-  padding: 1px;
-  background: radial-gradient(160px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(255, 255, 255, 0.55), transparent 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  pointer-events: none;
 }
 
 @media (hover: hover) {
   .btn-card:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--glass-border-hover);
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(var(--orange-rgb), 0.15);
   }
 
   .btn-card:hover::before {
-    opacity: 0.6;
-  }
-
-  .btn-card:hover::after {
     opacity: 1;
   }
 }
 
-.btn-card:active::before,
-.btn-card.is-pressed::before,
-.btn-card:active::after,
-.btn-card.is-pressed::after {
-  opacity: 1;
-  transition-duration: 0.24s;
-}
-
-/*
- * Movimiento con resorte. Las curvas linear() salen de un oscilador
- * amortiguado: hover/press ω=16, ζ=0,6 (≈9 % de rebote); al soltar
- * un arrastre, periodo 0,5 s y ζ=0,58 (≈11 %).
- * La declaración con ease-out va antes por si el navegador no
- * entiende linear(). Sin preferencia de movimiento, no hay escala.
- */
-@media (prefers-reduced-motion: no-preference) {
-  .btn-card {
-    transition: scale 0.45s ease-out, translate 0.6s ease-out, background-color 0.35s ease, border-color 0.35s ease;
-    transition: scale 0.55s linear(0, 0.068 5%, 0.227 9%, 0.422 14%, 0.615 18%, 0.783 23%, 0.914 27%, 1.006 32%, 1.062 36%, 1.089 41%, 1.095 45%, 1.086 50%, 1.07 55%, 1.051 59%, 1.033 64%, 1.018 68%, 1.006 73%, 0.998 77%, 0.993 82%, 0.991 86%, 1),
-      translate 0.75s linear(0, 0.066 4%, 0.222 8%, 0.416 13%, 0.61 17%, 0.781 21%, 0.916 25%, 1.012 29%, 1.072 33%, 1.101 38%, 1.107 42%, 1.097 46%, 1.08 50%, 1.059 54%, 1.038 58%, 1.02 63%, 1.007 67%, 0.997 71%, 0.992 75%, 0.989 79%, 0.99 88%, 1),
-      background-color 0.35s ease, border-color 0.35s ease;
-  }
-
-  /* Mientras se arrastra, el vidrio sigue al puntero sin rebote. */
-  .btn-card.is-pulling {
-    transition: scale 0.45s ease-out, translate 0.18s ease-out, background-color 0.35s ease, border-color 0.35s ease;
-  }
-
-  /* El vidrio crece (no se hunde): unos 5-7 px en tarjetas anchas. */
-  .btn-card:active,
-  .btn-card.is-pressed {
-    scale: 1.022;
-  }
-
-  .btn-broker:active,
-  .btn-broker.is-pressed {
-    scale: 1.045;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn-card:hover {
-    scale: 1.012;
-  }
-
-  .btn-broker:hover {
-    scale: 1.025;
-  }
-
-  .btn-card:hover:active,
-  .btn-card:hover.is-pressed {
-    scale: 1.022;
-  }
-
-  .btn-broker:hover:active,
-  .btn-broker:hover.is-pressed {
-    scale: 1.045;
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .btn-card {
-    background-color: rgba(28, 28, 28, 0.82);
-  }
+.btn-card:active {
+  transform: scale(0.98);
 }
 
 .btn-icon {
@@ -656,7 +546,6 @@ header.profile {
   color: var(--orange);
   background: rgba(var(--orange-rgb), 0.1);
   border: 1px solid rgba(var(--orange-rgb), 0.2);
-  box-shadow: inset 1px 1px 0 rgba(255, 220, 190, 0.12);
   padding: 4px 10px;
   border-radius: 6px;
   margin-top: 2px;
@@ -757,26 +646,21 @@ footer {
 
 #toast {
   position: fixed;
-  bottom: 40px;
+  bottom: -60px;
   left: 50%;
-  translate: -50% 100px;
-  background: rgba(22, 22, 22, 0.55);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  transform: translateX(-50%);
+  background: var(--bg-surface);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
   padding: 12px 24px;
   border-radius: 999px;
-  border: 1px solid rgba(var(--orange-rgb), 0.35);
-  box-shadow:
-    0 10px 40px rgba(var(--orange-rgb), 0.15),
-    inset 1px 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -10px 18px -14px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(var(--orange-rgb), 0.4);
+  box-shadow: 0 10px 40px rgba(var(--orange-rgb), 0.15);
   opacity: 0;
   visibility: hidden;
-  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, visibility 0.35s;
+  transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, visibility 0.35s;
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -790,7 +674,7 @@ footer {
 }
 
 #toast.show {
-  translate: -50% 0;
+  bottom: 40px;
   opacity: 1;
   visibility: visible;
 }
@@ -804,6 +688,7 @@ footer {
     animation: none;
   }
 
+  .btn-card,
   .btn-arrow,
   .copy-badge,
   #toast {
@@ -816,8 +701,9 @@ footer {
 }
 
 @media (max-width: 768px) {
-  :root {
-    --glass-filter: blur(6px) saturate(150%);
+  .btn-card {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 }
 
@@ -828,13 +714,5 @@ footer {
 
   .broker-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* En una sola columna los brókeres son anchos: crecen como las demás. */
-@media (max-width: 440px) and (prefers-reduced-motion: no-preference) {
-  .btn-broker:active,
-  .btn-broker.is-pressed {
-    scale: 1.022;
   }
 }
