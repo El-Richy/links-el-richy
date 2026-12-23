@@ -268,13 +268,6 @@ header.profile {
   font-weight: 500;
 }
 
-.kiss-line {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
-
 .links-block {
   width: 100%;
 }
@@ -620,7 +613,7 @@ footer {
   padding: 0 16px;
 }
 
-.todo-mental {
+.kiss-line {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--text-muted);
