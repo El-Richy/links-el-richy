@@ -1,0 +1,10 @@
+# Lista cerrada: nada se publica en Cloudflare salvo lo que está aquí.
+# Los mismos archivos que en infra-er/servidor/bin/publicar-sitios.py.
+/*
+!/index.html
+!/css
+!/js
+!/fonts
+!/img
+!/favicon.svg
+!/site.webmanifest

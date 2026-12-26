@@ -1,0 +1,8 @@
+// Cloudflare Workers, solo archivos estáticos. Qué se publica lo decide .assetsignore.
+{
+  "name": "links",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "." }
+}

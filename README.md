@@ -10,9 +10,11 @@ Solo vive en el bare del Servidor (`origin`). GitHub lo usa Sebas desde la Works
 
 ## Estado
 
-**Ya no se publica** (decisión de Sebas, 21 dic 2026): no hay nada que desplegar ni URL que mantener. Las URLs de `canonical`, Open Graph y JSON-LD de `index.html` apuntan a `https://el-richy.github.io/links-elrichy/`, que da 404, y se dejan así.
+Publicada en <https://links.richy-dev.workers.dev/> con Cloudflare Workers (archivos estáticos) desde el 26 dic 2026.
 
-Si algún día se vuelve a publicar, sería en GitHub Pages con el nombre del repo, `https://el-richy.github.io/links-el-richy/`; entonces hay que cambiar esas URLs (6 apariciones en `index.html`) al nombre correcto.
+Se publica a mano, desde la Workstation: `npx wrangler deploy`. Subir cambios a GitHub no la actualiza. `.assetsignore` es la lista cerrada de lo que se publica: si agregas una carpeta que la página usa, agrégala ahí.
+
+Si cambia la dirección, hay que actualizar las 6 apariciones en `index.html`.
 
 ## Pendiente
 
